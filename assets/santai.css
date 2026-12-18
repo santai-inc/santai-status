@@ -24,3 +24,27 @@
   --graph-opacity: 1;
   --graph-filter: none;
 }
+
+/* Upptime hardcodes a ✅ emoji in the summary banner; hide it and draw a real icon in its place. */
+article.up:not(.link) {
+  position: relative;
+  padding-left: 2.625rem;
+}
+article.up:not(.link)::first-letter {
+  font-size: 0;
+}
+article.up:not(.link)::before {
+  content: '';
+  position: absolute;
+  left: 1.25rem;
+  top: 50%;
+  width: 1.25rem;
+  height: 1.25rem;
+  transform: translateY(-50%);
+  background-color: var(--up-border-left-color);
+  -webkit-mask: var(--santai-check-icon) center / contain no-repeat;
+  mask: var(--santai-check-icon) center / contain no-repeat;
+}
+:root {
+  --santai-check-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E");
+}
